@@ -54,8 +54,9 @@ curl -o data/raw.csv "https://data.cityofchicago.org/resource/4ijn-s7e5.csv?\$li
 | 3 | `python eda.py` | 탐색 그래프 2개를 그린다 | `figures/01_*.png`, `figures/02_*.png` | 몇 초 |
 | 4 | `python check_leakage.py` | 기준값이 Train에서만 나왔는지, 정답을 미리 알려 주는 열이 없는지 검사한다 | 화면 출력 (통과 / 문제) | 몇 초 |
 | 5 | `python models.py` | 기준선 2개와 모델 5개를 학습해 순위표를 만든다 | `scoreboard.csv` | 약 1분 |
+| 5-1 | `python plot_scoreboard.py` | 순위표를 막대그래프로 그린다 | `figures/04_scoreboard_bar.png` | 몇 초 |
 | 6 | `python tune.py` | 깊이별 과적합 그래프, 임계값 표, 특성 중요도를 만든다 | `figures/03_overfit_max_depth.png`, 화면 출력 | 수 분 |
-| 7 | `python evaluate.py` | 최종 모델의 혼동행렬(임계값 0.30)과 하루 10곳 성적을 본다 | 화면 출력 | 약 30초 |
+| 7 | `python evaluate.py` | 최종 모델의 혼동행렬(임계값 0.30)과 하루 10곳 성적을 본다 | `figures/05_confusion_matrix.png`, 화면 출력 | 약 30초 |
 | 8 | `python final_test.py` | **Test를 한 번만** 채점한다 | `scoreboard.csv`에 Test 줄 추가 | 약 30초 |
 
 > ⚠️ `final_test.py`는 최종 판정용이다. 모델을 고르거나 고칠 때는 1~7번만 쓴다.
@@ -89,15 +90,15 @@ curl -o data/raw.csv "https://data.cityofchicago.org/resource/4ijn-s7e5.csv?\$li
 ├── data_check.md      ← 1차시 데이터 확인 결과
 ├── scoreboard.csv     ← 모델 순위표
 ├── split.py  prep.py  eda.py  check_leakage.py
-├── models.py  tune.py  evaluate.py  final_test.py
+├── models.py  plot_scoreboard.py  tune.py  evaluate.py  final_test.py
 ├── data/              ← 저장소에 없음. 1-2를 보고 직접 받기
-└── figures/           ← 그래프 3개
+└── figures/           ← 그림 5개 (탐색 2, 순위표, 과적합, 혼동행렬)
 ```
 
 ---
 
 ## 5. 재현할 때 알아 둘 점
 
-- **한글 글꼴**: `eda.py`, `tune.py`는 맥 글꼴 `AppleGothic`을 쓴다. 윈도우에서 한글이 깨지면 그 줄을 `"Malgun Gothic"`으로 바꾼다. 숫자에는 영향이 없다.
+- **한글 글꼴**: `eda.py`, `tune.py`, `plot_scoreboard.py`, `evaluate.py`는 맥 글꼴 `AppleGothic`을 쓴다. 윈도우에서 한글이 깨지면 그 줄을 `"Malgun Gothic"`으로 바꾼다. 숫자에는 영향이 없다.
 - **`scoreboard.csv`**: `models.py`를 다시 실행하면 같은 이름의 줄을 새 결과로 바꾼다. 줄이 계속 늘어나지는 않는다.
 - **숫자가 다르게 나오면**: 먼저 `raw.csv`가 319,413행인지 확인한다. 그다음 라이브러리 버전을 1-1과 비교한다.

@@ -31,6 +31,31 @@ print(f"  맞힌 Fail(TP) {tp:,}   헛다리(FP) {fp:,}")
 print(f"  놓친 Fail(FN) {fn:,}   맞힌 Pass(TN) {tn:,}")
 print(f"  정밀도 {tp / (tp + fp):.3f}  재현율 {tp / (tp + fn):.3f}  하루 평균 {pred.sum() / va_dates.nunique():.1f}곳")
 
+# ── ①-1 혼동행렬 그림 → figures/05_confusion_matrix.png ──
+#    칸이 진할수록 건수가 많다. 칸마다 이름(TP 등)과 건수를 적는다.
+import matplotlib.pyplot as plt
+
+plt.rcParams["font.family"] = "AppleGothic"  # 맥에서 한글이 깨지지 않게
+cells = np.array([[tp, fn], [fp, tn]])        # 행: 실제 Fail / 실제 Pass, 열: Fail 예측 / Pass 예측
+names = np.array([["TP (맞힘)", "FN (놓침)"], ["FP (헛다리)", "TN (맞힘)"]])
+fig, ax = plt.subplots(figsize=(5.5, 4.5))
+ax.imshow(cells, cmap="Blues", vmin=0, vmax=cells.max() * 1.15)
+for r in range(2):
+    for c in range(2):
+        dark = cells[r, c] > cells.max() * 0.55  # 진한 칸에는 흰 글씨
+        ax.text(c, r, f"{names[r, c]}\n{cells[r, c]:,}건", ha="center", va="center",
+                fontsize=11, color="white" if dark else "#191919")
+ax.set_xticks([0, 1], ["Fail로 예측", "Pass로 예측"])
+ax.set_yticks([0, 1], ["실제 Fail", "실제 Pass"])
+ax.tick_params(length=0)
+for s in ax.spines.values():
+    s.set_visible(False)
+ax.set_title(f"⑤ 혼동행렬 (Valid 2024년, 임계값 {THRESHOLD:.2f})\n정밀도 {tp / (tp + fp):.3f} · 재현율 {tp / (tp + fn):.3f}",
+             loc="left", fontsize=12)
+fig.tight_layout()
+fig.savefig("figures/05_confusion_matrix.png", dpi=150)
+print("  저장: figures/05_confusion_matrix.png")
+
 # ── ② 예산 K=10: 날마다 상위 10곳 중 실제 Fail 몇 곳? ──
 rng = np.random.default_rng(RANDOM_STATE)
 y = np.asarray(y_va)
